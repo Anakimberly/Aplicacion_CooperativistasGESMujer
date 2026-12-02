@@ -124,8 +124,8 @@ export default function CooperativistasScreen({ onNavigate, userEmail, profileDa
 
   const handleGuardar = async () => {
     const { nombre, apellidoPaterno, apellidoMaterno, comunidad, telefono, cooperativa, fotoUri } = form;
-    if (!nombre.trim() || !apellidoPaterno.trim() || !apellidoMaterno.trim() || !comunidad.trim() || !telefono.trim() || !cooperativa) {
-      Alert.alert('Campos incompletos', 'Por favor llena todos los campos, incluyendo la cooperativa.');
+    if (!nombre.trim() || !apellidoPaterno.trim() || !apellidoMaterno.trim() || !cooperativa) {
+      Alert.alert('Campos incompletos', 'Por favor ingresa tu nombre, apellidos y selecciona tu cooperativa.');
       return;
     }
 
@@ -137,10 +137,12 @@ export default function CooperativistasScreen({ onNavigate, userEmail, profileDa
     }
 
     // Validación de telefono
-    const telefonoLimpio = telefono.replace(/[^0-9]/g, '');
-    if (telefonoLimpio.length !== 10) {
-      Alert.alert('Teléfono incorrecto', 'El número de teléfono debe tener exactamente 10 dígitos.');
-      return;
+    if (telefono.trim() !== '') {
+      const telefonoLimpio = telefono.replace(/[^0-9]/g, '');
+      if (telefonoLimpio.length !== 10) {
+        Alert.alert('Teléfono incorrecto', 'Si ingresas un número de teléfono, debe tener exactamente 10 dígitos.');
+        return;
+      }
     }
 
     const emailToUse = (userEmail || auth.currentUser?.email || '').toLowerCase().trim();
@@ -187,11 +189,11 @@ export default function CooperativistasScreen({ onNavigate, userEmail, profileDa
   };
 
   const campos = [
-    { label: 'Nombre',            field: 'nombre',          keyboardType: 'default'  },
-    { label: 'Apellido Paterno',   field: 'apellidoPaterno', keyboardType: 'default'  },
-    { label: 'Apellido Materno',   field: 'apellidoMaterno', keyboardType: 'default'  },
-    { label: 'Comunidad',          field: 'comunidad',       keyboardType: 'default'  },
-    { label: 'Teléfono',           field: 'telefono',        keyboardType: 'phone-pad'},
+    { label: 'Nombre',            field: 'nombre',          keyboardType: 'default',   opcional: false },
+    { label: 'Apellido Paterno',  field: 'apellidoPaterno', keyboardType: 'default',   opcional: false },
+    { label: 'Apellido Materno',  field: 'apellidoMaterno', keyboardType: 'default',   opcional: false },
+    { label: 'Comunidad',         field: 'comunidad',       keyboardType: 'default',   opcional: true  },
+    { label: 'Teléfono',          field: 'telefono',        keyboardType: 'phone-pad', opcional: true  },
   ];
 
   return (
@@ -240,9 +242,12 @@ export default function CooperativistasScreen({ onNavigate, userEmail, profileDa
               </TouchableOpacity>
             </View>
 
-            {campos.map(({ label, field, keyboardType }) => (
+            {campos.map(({ label, field, keyboardType, opcional }) => (
               <View key={field} style={styles.fieldGroup}>
-                <Text style={styles.label}>{label}</Text>
+                <Text style={styles.label}>
+                  {label}{' '}
+                  {opcional && <Text style={styles.opcionalTag}>(Opcional)</Text>}
+                </Text>
                 <TextInput
                   style={styles.input}
                   value={form[field]}
@@ -250,7 +255,13 @@ export default function CooperativistasScreen({ onNavigate, userEmail, profileDa
                   keyboardType={keyboardType}
                   maxLength={field === 'telefono' ? 10 : undefined}
                   autoCapitalize={keyboardType === 'phone-pad' ? 'none' : 'words'}
-                  placeholder={field === 'telefono' ? 'Ej: 9511234567 (10 dígitos)' : `Ingresa tu ${label.toLowerCase()}`}
+                  placeholder={
+                    field === 'telefono'
+                      ? 'Opcional - Ej: 9511234567 (10 dígitos)'
+                      : opcional
+                      ? `Opcional - Ingresa tu ${label.toLowerCase()}`
+                      : `Ingresa tu ${label.toLowerCase()}`
+                  }
                   placeholderTextColor='#bbb'
                 />
               </View>
@@ -422,6 +433,7 @@ const styles = StyleSheet.create({
   // Campos
   fieldGroup: { marginBottom: 18 },
   label: { fontSize: 13, fontWeight: '600', color: '#555', marginBottom: 6 },
+  opcionalTag: { fontSize: 12, fontWeight: '500', color: '#888' },
   input: {
     borderWidth: 1,
     borderColor: '#d1c4e9',
