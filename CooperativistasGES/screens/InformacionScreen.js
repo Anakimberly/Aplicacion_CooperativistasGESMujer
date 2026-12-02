@@ -142,6 +142,30 @@ export default function InformacionScreen({ onNavigate }) {
             <Text style={styles.contactText}>GESMujer Oaxaca</Text>
             <Ionicons name='open-outline' size={16} color='#888' />
           </TouchableOpacity>
+
+          <View style={styles.divider} />
+
+          <TouchableOpacity
+            style={styles.contactRow}
+            onPress={() => handleAbrirEnlace('https://www.instagram.com/ges_mujer?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name='logo-instagram' size={20} color='#E4405F' />
+            <Text style={styles.contactText}>Instagram (@ges_mujer)</Text>
+            <Ionicons name='open-outline' size={16} color='#888' />
+          </TouchableOpacity>
+
+          <View style={styles.divider} />
+
+          <TouchableOpacity
+            style={styles.contactRow}
+            onPress={() => handleAbrirEnlace('https://www.tiktok.com/@gesmujer')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name='logo-tiktok' size={20} color='#000000' />
+            <Text style={styles.contactText}>TikTok (@gesmujer)</Text>
+            <Ionicons name='open-outline' size={16} color='#888' />
+          </TouchableOpacity>
         </View>
 
         {/* ── mensaje de cierre ── */}
