@@ -71,6 +71,23 @@ const PODCASTS_DATA = [
     spotifyUrl: 'https://open.spotify.com/show/1QaQZxYMyasJFL8VYRqIYy?si=d332caaaf0a246ad',
     youtubeUrl: 'https://music.youtube.com/watch?v=MSjT1QZqCik&si=PZSnsO7xnVDPmV7S&drli=1',
   },
+
+   {
+    id: 'p4',
+    titulo: 'Economia social y solidaria',
+    artista: 'Esteban García Pérez',
+    descripcion: 'Cómo desarrollar e impulsar modelos de negocio donde la economía se esté al servicio de las personas y no al revés.',
+    spotifyUrl: 'https://open.spotify.com/show/4QKC9E6jFTVNZ8PNCF1IHJ?si=4bd99b8e56584d1c',
+  },
+{
+    id: 'p5',
+    titulo: 'Cuéntame de economía',
+    artista: 'Grupo expansion|Sonoro',
+    descripcion: 'Economía para no economistas. Con un tono lúdico , pero con rigor.',
+    spotifyUrl: 'https://open.spotify.com/show/2G44OhAzSlNludsv2XPKJd?si=cf955730ddb34a63',
+    youtubeUrl: 'https://youtube.com/playlist?list=PLqWNtEKKZzOWv9mCJOKo9XNu-ixcX0nct&si=C64J2kh3aLOI22H4',
+  },
+  
 ];
 
 export default function PlaylistScreen({ onNavigate }) {
