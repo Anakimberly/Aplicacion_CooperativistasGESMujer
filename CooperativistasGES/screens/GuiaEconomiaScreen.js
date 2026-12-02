@@ -15,9 +15,40 @@ const GUIAS_EJEMPLO = [
     titulo: 'Guía Práctica de Economía Feminista',
     descripcion: 'Materiales educativos sobre economía feminista creados por GESMujer para el empoderamiento económico de las mujeres.',
     categoria: 'Economía Feminista',
-    pdfUrl: 'https://drive.google.com/file/d/1vxv1QFNW3o44mGit2F11NcJhFkkLwiak/view?usp=sharing', // ← cambia este link por el de Google Drive de tu PDF
+    pdfUrl: 'https://drive.google.com/file/d/1vxv1QFNW3o44mGit2F11NcJhFkkLwiak/view?usp=sharing', 
   },
  
+  {
+    id: '2',
+    titulo: 'Control de gastos de mi negocio',
+    descripcion: 'Tips para un mejor control de gastos y finanzas en tu negocio.',
+    categoria: 'Finanzas',
+    pdfUrl: 'https://drive.google.com/file/d/14NDtD6xCO6ZkH9KP9Qeu3O6FbYCxVhER/view?usp=sharing', 
+  },
+{
+    id: '3',
+    titulo: 'Formato de roles',
+    descripcion: 'Mejor estructura para tu manejo de cooperativa',
+    categoria: 'Organización',
+    pdfUrl: 'https://drive.google.com/file/d/1W0JhGrSGI0SG9o4n1nxEfLLJXDhb2bI3/view?usp=sharing', 
+  },
+
+  {
+    id: '4',
+    titulo: 'Formato FODA red de mujeres cooperativistas',
+    descripcion: 'Claridad hoy estrategia mañana, realiza un analisis foda para mejor resultado',
+    categoria: 'Economía Feminista',
+    pdfUrl: 'https://drive.google.com/file/d/1fU63sprFHk5Sl9YLtv-KX0nQtMWVUAIU/view?usp=sharing', 
+  },
+
+  {
+    id: '5',
+    titulo: 'Balance general ¿Para que sirve?',
+    descripcion: 'Maneja con claridad tus finanzas y conoce el balance general de tu negocio',
+    categoria: 'Economía Feminista',
+    pdfUrl: 'https://drive.google.com/file/d/1vVH9H45a0RWTS5x1cij_CAZ8wbvotadZ/view?usp=sharing', 
+  },
+  
 ];
 
 export default function GuiaEconomiaScreen({ onNavigate }) {
@@ -60,7 +91,7 @@ export default function GuiaEconomiaScreen({ onNavigate }) {
           <MaterialCommunityIcons name='book-open-page-variant' size={48} color={PURPLE} />
           <Text style={styles.heroTitle}>Biblioteca de Guías y Recursos</Text>
           <Text style={styles.heroSubtitle}>
-            Materiales educativos en PDF sobre cooperativismo, costeo justo y autonomía económica creados por GESMujer.
+            Materiales educativos en PDF sobre cooperativismo, costeo justo y autonomía económica.
           </Text>
         </View>
 
