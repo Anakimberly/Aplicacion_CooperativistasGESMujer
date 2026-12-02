@@ -1,20 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, StatusBar,
   ScrollView, TouchableOpacity, Image, Alert,
+  Modal, TextInput, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 
-import { db } from '../firebaseConfig';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { auth, db } from '../firebaseConfig';
+import {
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  signInWithEmailAndPassword,
+  deleteUser,
+  signOut,
+} from 'firebase/auth';
+import {
+  collection, doc, setDoc, deleteDoc, getDocs,
+  query, where, serverTimestamp,
+} from 'firebase/firestore';
 
 const PURPLE = '#5b1378';
 const LIGHT_PURPLE = '#f3e8fb';
 const GREEN = '#27ae60';
 
-export default function PerfilScreen({ onNavigate, userEmail, profileData, onSaveProfile }) {
+export default function PerfilScreen({ onNavigate, userEmail, profileData, onSaveProfile, onResetSession }) {
+  const [modalEliminarVisible, setModalEliminarVisible] = useState(false);
+  const [passwordConfirmar, setPasswordConfirmar] = useState('');
+  const [verPasswordEliminar, setVerPasswordEliminar] = useState(false);
+  const [eliminando, setEliminando] = useState(false);
   // Datos del perfil 
   const nombreCompleto = profileData?.nombre
     ? `${profileData.nombre} ${profileData.apellidoPaterno || ''} ${profileData.apellidoMaterno || ''}`.trim()
@@ -108,10 +123,124 @@ export default function PerfilScreen({ onNavigate, userEmail, profileData, onSav
         {
           text: 'Salir',
           style: 'destructive',
-          onPress: () => onNavigate('Login'),
+          onPress: async () => {
+            try {
+              await signOut(auth);
+            } catch (e) {}
+            if (onResetSession) {
+              onResetSession();
+            } else {
+              onNavigate('Login');
+            }
+          },
         },
       ]
     );
+  };
+
+  const handleAbrirEliminarCuenta = () => {
+    setPasswordConfirmar('');
+    setVerPasswordEliminar(false);
+    setModalEliminarVisible(true);
+  };
+
+  const handleConfirmarEliminarCuenta = async () => {
+    const passClean = passwordConfirmar.trim();
+    const emailNormalizado = (userEmail || auth.currentUser?.email || '').toLowerCase().trim();
+
+    if (!passClean) {
+      Alert.alert(
+        'Contraseña requerida',
+        'Por tu seguridad, escribe tu contraseña actual para confirmar que deseas eliminar tu cuenta.'
+      );
+      return;
+    }
+
+    setEliminando(true);
+
+    try {
+      let usuarioAuth = auth.currentUser;
+      let soloFirestore = false;
+
+      if (usuarioAuth) {
+        const credential = EmailAuthProvider.credential(
+          usuarioAuth.email || emailNormalizado,
+          passClean
+        );
+        await reauthenticateWithCredential(usuarioAuth, credential);
+      } else if (emailNormalizado) {
+        try {
+          const res = await signInWithEmailAndPassword(auth, emailNormalizado, passClean);
+          usuarioAuth = res.user;
+        } catch (authErr) {
+          if (authErr.code === 'auth/user-not-found') {
+            soloFirestore = true;
+          } else {
+            throw authErr;
+          }
+        }
+      }
+
+      if (emailNormalizado) {
+        const q = query(
+          collection(db, 'productosCosteados'),
+          where('userEmail', '==', emailNormalizado)
+        );
+        const snapshot = await getDocs(q);
+        await Promise.all(snapshot.docs.map((docSnap) => deleteDoc(docSnap.ref)));
+        await deleteDoc(doc(db, 'cooperativistas', emailNormalizado));
+      }
+
+      if (usuarioAuth && !soloFirestore) {
+        await deleteUser(usuarioAuth);
+      }
+
+      setModalEliminarVisible(false);
+      setPasswordConfirmar('');
+
+      if (onResetSession) {
+        onResetSession();
+      } else {
+        onNavigate('Login');
+      }
+
+      Alert.alert(
+        'Cuenta Eliminada',
+        'Tu cuenta y todos tus datos han sido eliminados de forma permanente de la base de datos.'
+      );
+    } catch (error) {
+      if (
+        error.code === 'auth/wrong-password' ||
+        error.code === 'auth/invalid-credential'
+      ) {
+        Alert.alert(
+          'Contraseña incorrecta',
+          'La contraseña que ingresaste no es correcta. Tu cuenta no fue eliminada.'
+        );
+      } else if (error.code === 'auth/too-many-requests') {
+        Alert.alert(
+          'Demasiados intentos',
+          'Por seguridad espera unos minutos antes de volver a intentarlo.'
+        );
+      } else if (error.code === 'auth/network-request-failed') {
+        Alert.alert(
+          'Sin conexión',
+          'Necesitas conexión a internet para eliminar tu cuenta de la base de datos.'
+        );
+      } else if (error.code === 'permission-denied') {
+        Alert.alert(
+          'Permiso denegado',
+          'Firebase no permitió borrar los registros. Revisa las reglas de seguridad en Firestore.'
+        );
+      } else {
+        Alert.alert(
+          'No se pudo eliminar',
+          'Ocurrió un problema al eliminar tu cuenta. Verifica tu conexión e intenta de nuevo.'
+        );
+      }
+    } finally {
+      setEliminando(false);
+    }
   };
 
   return (
@@ -250,7 +379,86 @@ export default function PerfilScreen({ onNavigate, userEmail, profileData, onSav
           <Text style={styles.btnCerrarSesionText}>Cerrar Sesión</Text>
         </TouchableOpacity>
 
+        <TouchableOpacity
+          style={styles.btnEliminarCuenta}
+          onPress={handleAbrirEliminarCuenta}
+          activeOpacity={0.7}
+        >
+          <Ionicons name='trash-outline' size={18} color='#b91c1c' />
+          <Text style={styles.btnEliminarCuentaText}>Eliminar mi cuenta y mis datos</Text>
+        </TouchableOpacity>
+
       </ScrollView>
+
+      <Modal
+        visible={modalEliminarVisible}
+        transparent
+        animationType='fade'
+        onRequestClose={() => !eliminando && setModalEliminarVisible(false)}
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.modalOverlay}
+        >
+          <View style={styles.modalCard}>
+            <View style={styles.modalWarningIcon}>
+              <Ionicons name='warning-outline' size={32} color='#b91c1c' />
+            </View>
+
+            <Text style={styles.modalTitle}>¿Eliminar tu cuenta?</Text>
+            <Text style={styles.modalDesc}>
+              Esta acción borrará de forma permanente tu usuario, tus datos personales y todos los productos que hayas guardado en Costeo. No se puede deshacer.
+            </Text>
+
+            <Text style={styles.modalInputLabel}>
+              Escribe tu contraseña actual para confirmar:
+            </Text>
+            <View style={styles.modalPasswordRow}>
+              <TextInput
+                style={styles.modalPasswordInput}
+                value={passwordConfirmar}
+                onChangeText={setPasswordConfirmar}
+                secureTextEntry={!verPasswordEliminar}
+                placeholder='Tu contraseña'
+                placeholderTextColor='#999'
+                editable={!eliminando}
+              />
+              <TouchableOpacity
+                onPress={() => setVerPasswordEliminar(!verPasswordEliminar)}
+                style={styles.modalEyeBtn}
+              >
+                <Ionicons
+                  name={verPasswordEliminar ? 'eye-off-outline' : 'eye-outline'}
+                  size={20}
+                  color='#666'
+                />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalButtonsCol}>
+              <TouchableOpacity
+                style={[styles.modalBtnConfirm, eliminando && { opacity: 0.7 }]}
+                onPress={handleConfirmarEliminarCuenta}
+                disabled={eliminando}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalBtnConfirmText}>
+                  {eliminando ? 'Eliminando datos...' : 'Sí, eliminar mi cuenta'}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.modalBtnCancel}
+                onPress={() => setModalEliminarVisible(false)}
+                disabled={eliminando}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalBtnCancelText}>Cancelar y mantener mi cuenta</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -452,11 +660,120 @@ const styles = StyleSheet.create({
     gap: 8,
     borderWidth: 1.5,
     borderColor: '#fadbd8',
-    marginBottom: 20,
+    marginBottom: 14,
   },
   btnCerrarSesionText: {
     color: '#e74c3c',
     fontSize: 15,
     fontWeight: '700',
+  },
+  btnEliminarCuenta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    gap: 6,
+    marginBottom: 20,
+  },
+  btnEliminarCuentaText: {
+    color: '#b91c1c',
+    fontSize: 13.5,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalCard: {
+    width: '100%',
+    backgroundColor: '#ffffff',
+    borderRadius: 20,
+    padding: 22,
+    elevation: 6,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+  },
+  modalWarningIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#fee2e2',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    marginBottom: 12,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#1f2937',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  modalDesc: {
+    fontSize: 13.5,
+    color: '#4b5563',
+    lineHeight: 19,
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  modalInputLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 6,
+  },
+  modalPasswordRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#d1d5db',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    height: 46,
+    marginBottom: 18,
+    backgroundColor: '#f9fafb',
+  },
+  modalPasswordInput: {
+    flex: 1,
+    fontSize: 14.5,
+    color: '#111827',
+  },
+  modalEyeBtn: {
+    padding: 4,
+  },
+  modalButtonsCol: {
+    gap: 10,
+  },
+  modalBtnConfirm: {
+    backgroundColor: '#dc2626',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalBtnConfirmText: {
+    color: '#ffffff',
+    fontSize: 14.5,
+    fontWeight: '700',
+  },
+  modalBtnCancel: {
+    backgroundColor: '#f3f4f6',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalBtnCancelText: {
+    color: '#374151',
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

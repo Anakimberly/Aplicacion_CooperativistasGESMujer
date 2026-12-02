@@ -56,6 +56,20 @@ export default function App() {
     setProfileData((prev) => ({ ...prev, ...newProfile }));
   };
 
+  const handleResetSession = () => {
+    setUserEmail('');
+    setProfileData({
+      nombre: '',
+      apellidoPaterno: '',
+      apellidoMaterno: '',
+      comunidad: '',
+      telefono: '',
+      cooperativa: '',
+      fotoUri: null,
+    });
+    setCurrentScreen('Login');
+  };
+
   if (currentScreen === 'Login') {
     return (
       <SafeAreaProvider>
@@ -88,6 +102,7 @@ export default function App() {
             userEmail={userEmail}
             profileData={profileData}
             onSaveProfile={handleSaveProfile}
+            onResetSession={handleResetSession}
           />
         );
       case 'Informacion':
