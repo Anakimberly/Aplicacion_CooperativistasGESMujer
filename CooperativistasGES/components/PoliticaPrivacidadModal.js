@@ -50,68 +50,81 @@ export default function PoliticaPrivacidadModal({
           showsVerticalScrollIndicator={true}
         >
           <Text style={styles.docMainTitle}>
-            Aviso de Privacidad y Protección de Datos Personales
+            Aviso de Privacidad y Responsabilidad de Uso
           </Text>
           <Text style={styles.docSubtitle}>
             Red de Mujeres Cooperativistas • GESMujer Oaxaca{'\n'}
-            Última actualización: Noviembre de 2026
+            Última actualización: Diciembre de 2026
           </Text>
 
           <View style={styles.divider} />
 
-          {/* 1. Responsable */}
-          <Text style={styles.heading}>1. Responsable del Tratamiento de los Datos</Text>
+          <Text style={styles.heading}>1. Alcance y Responsabilidad Compartida</Text>
           <Text style={styles.paragraph}>
-            El Grupo de Educación Popular con Mujeres A.C. (GESMujer), con sede en Oaxaca de Juárez, Oaxaca, México, es la organización responsable del uso, resguardo y protección de los datos personales proporcionados por las usuarias de esta aplicación móvil.
+            Esta aplicación es una herramienta comunitaria facilitada con apoyo del Grupo de Educación Popular con Mujeres A.C. (GESMujer) para fortalecer la autonomía económica de la Red de Mujeres Cooperativistas en Oaxaca. El cuidado y buen uso de la información registrada es una responsabilidad compartida: la plataforma resguarda los registros técnicos, mientras que cada usuaria es responsable de los datos que decide ingresar, su veracidad y la seguridad de su propio acceso.
           </Text>
 
-          {/* 2. Datos que se recopilan */}
-          <Text style={styles.heading}>2. Información que Recopilamos</Text>
+          <Text style={styles.heading}>2. Información que Ingresas de Forma Voluntaria</Text>
           <Text style={styles.paragraph}>
-            Para el funcionamiento de la aplicación y la administración de tu cuenta, recopilamos los siguientes datos de forma directa y voluntaria:
+            Para el funcionamiento de la aplicación, ingresas los siguientes datos bajo tu consentimiento:
           </Text>
           <Text style={styles.bulletPoint}>
-            • <Text style={styles.bold}>Datos de identificación:</Text> Nombre de usuario, nombre completo y dirección de correo electrónico.
+            • <Text style={styles.bold}>Datos de acceso e identificación:</Text> Nombre de usuario, nombre y dirección de correo electrónico.
           </Text>
           <Text style={styles.bulletPoint}>
-            • <Text style={styles.bold}>Datos de contacto y comunidad:</Text> Número telefónico, comunidad y nombre de tu cooperativa o grupo colectivo (opcionales en tu perfil).
+            • <Text style={styles.bold}>Datos opcionales:</Text> Número telefónico, comunidad y fotografía de perfil. No es obligatorio llenarlos; tú decides libremente si deseas incluirlos o dejarlos en blanco.
           </Text>
           <Text style={styles.bulletPoint}>
-            • <Text style={styles.bold}>Información de productos:</Text> Registros de costeo, insumos, horas de trabajo y precios que calcules en la herramienta de costeo.
+            • <Text style={styles.bold}>Registros de productos:</Text> Costos, materiales, horas de trabajo y precios que calcules en la herramienta de costeo.
           </Text>
 
-          {/* 3. Finalidad del uso de datos */}
           <Text style={styles.heading}>3. Finalidades del Uso de tus Datos</Text>
           <Text style={styles.paragraph}>
-            La información personal que recabamos será utilizada exclusivamente para los siguientes propósitos legítimos y comunitarios:
+            La información que decidas guardar se utiliza únicamente para:
           </Text>
           <Text style={styles.bulletPoint}>
-            • Crear, verificar y mantener tu acceso seguro a la aplicación.
+            • Crear y mantener tu sesión personal dentro de la aplicación.
           </Text>
           <Text style={styles.bulletPoint}>
-            • Guardar y sincronizar tus productos y cálculos de costeo para que no se pierdan al cerrar sesión o cambiar de dispositivo.
+            • Conservar tus cálculos de costeo para que puedas consultarlos o editarlos cuando los necesites.
           </Text>
           <Text style={styles.bulletPoint}>
-            • Ofrecer acompañamiento, asesoría formativa y contacto solidario por parte del equipo facilitador de GESMujer.
+            • Facilitar la organización y acompañamiento comunitario dentro de la red.
           </Text>
 
-          {/* 4. Confidencialidad y no venta */}
-          <Text style={styles.heading}>4. Confidencialidad y No Comercialización</Text>
+          <Text style={styles.heading}>4. Responsabilidad de la Usuaria</Text>
           <Text style={styles.paragraph}>
-            Tus datos personales y la información sobre tus productos y costos son confidenciales. GESMujer no vende, no renta, no comercializa ni transfiere tus datos personales a empresas privadas, bancos, financieras ni a ningún tercero con fines lucrativos o comerciales.
+            Al crear una cuenta, la usuaria acepta su responsabilidad directa sobre los siguientes puntos:
+          </Text>
+          <Text style={styles.bulletPoint}>
+            • Mantener en secreto su contraseña y no compartir sus datos de acceso con terceras personas.
+          </Text>
+          <Text style={styles.bulletPoint}>
+            • Cerrar su sesión si utiliza un teléfono prestado o compartido.
+          </Text>
+          <Text style={styles.bulletPoint}>
+            • Decidir de manera consciente qué información personal u opcional desea capturar.
+          </Text>
+          <Text style={styles.paragraph}>
+            GESMujer no se hace responsable por accesos no autorizados, pérdida o mal uso de información derivados de compartir la contraseña, descuidar el dispositivo personal o utilizar enlaces externos (como Spotify, YouTube o Google Drive), los cuales cuentan con sus propias políticas ajenas a esta aplicación.
           </Text>
 
-          {/* 5. Seguridad de los datos */}
-          <Text style={styles.heading}>5. Seguridad de la Información</Text>
+          <Text style={styles.heading}>5. Confidencialidad y Seguridad Técnica</Text>
           <Text style={styles.paragraph}>
-            Aplicamos medidas de seguridad técnicas y organizativas para proteger tus datos contra pérdida, mal uso, alteración o acceso no autorizado. Las contraseñas están debidamente encriptadas y el acceso a la base de datos está restringido.
+            La información registrada no se vende, renta ni comercializa con empresas privadas, bancos ni terceros con fines de lucro.
           </Text>
 
-
-        
-          <Text style={styles.heading}>6. Cambios a esta Política de Privacidad</Text>
+          <Text style={styles.heading}>6. Libertad de Retiro y Eliminación de Cuenta</Text>
           <Text style={styles.paragraph}>
-            Podemos actualizar esta Política de Privacidad ocasionalmente para adaptarla a mejoras en la aplicación o nuevas disposiciones normativas. Cualquier cambio significativo te será informado oportunamente a través de la propia aplicación.
+            El uso de esta aplicación es completamente voluntario. Si en algún momento ya no deseas continuar, o no te sientes cómoda o segura manteniendo tus datos en la plataforma, puedes eliminar tu cuenta directamente desde el apartado «Mi Perfil» en la opción «Eliminar mi cuenta y mis datos».
+          </Text>
+          <Text style={styles.paragraph}>
+            Al confirmar la eliminación con tu contraseña, se borrarán automáticamente y de forma permanente tu usuario de acceso, tu perfil personal y todos tus productos guardados en la base de datos.
+          </Text>
+
+          <Text style={styles.heading}>7. Cambios a esta Política</Text>
+          <Text style={styles.paragraph}>
+            Esta política puede actualizarse ocasionalmente para adaptarla a mejoras de la aplicación. Cualquier cambio será visible dentro de este mismo apartado.
           </Text>
 
         
@@ -231,6 +244,7 @@ const styles = StyleSheet.create({
     color: '#3a3a3c',
     lineHeight: 22,
     marginBottom: 10,
+    textAlign: 'justify',
   },
   bulletPoint: {
     fontSize: 14.5,
@@ -238,6 +252,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: 8,
     paddingLeft: 6,
+    textAlign: 'justify',
   },
   bold: {
     fontWeight: '700',
@@ -258,6 +273,7 @@ const styles = StyleSheet.create({
     color: '#48484a',
     lineHeight: 20,
     fontStyle: 'italic',
+    textAlign: 'justify',
   },
 
   bottomActionsArea: {
