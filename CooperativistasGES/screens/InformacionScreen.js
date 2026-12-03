@@ -1,16 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View, Text, StyleSheet, StatusBar,
   ScrollView, TouchableOpacity, Image, Linking, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import PoliticaPrivacidadModal from '../components/PoliticaPrivacidadModal';
 
 const PURPLE = '#5b1378';
 const LIGHT_PURPLE = '#f3e8fb';
 const GOLD = '#f39c12';
 
 export default function InformacionScreen({ onNavigate }) {
+  const [mostrarPolitica, setMostrarPolitica] = useState(false);
 
   const handleAbrirEnlace = (url) => {
     Linking.canOpenURL(url).then((supported) => {
@@ -40,7 +42,7 @@ export default function InformacionScreen({ onNavigate }) {
         {/* ── Banner de Presentación de la App ── */}
         <View style={styles.heroCard}>
           <Image
-            source={require('../assets/logoges.jpg')}
+            source={require('../assets/logoges_info.jpg')}
             style={styles.logoImage}
             resizeMode='contain'
           />
@@ -49,7 +51,7 @@ export default function InformacionScreen({ onNavigate }) {
           {/* apartado de la version */}
           <View style={styles.versionBadge}>
             <Image
-              source={require('../assets/logoges.jpg')} 
+              source={require('../assets/logoges_info.jpg')} 
               style={styles.versionIcon}
               resizeMode='contain'
             />
@@ -100,6 +102,27 @@ export default function InformacionScreen({ onNavigate }) {
             Esta aplicación fue diseñada con mucho cariño como una herramienta práctica e intuitiva para apoyar a las mujeres artesanas
              y emprendedoras en el cálculo justo de sus productos y la administración de sus datos.
           </Text>
+        </View>
+
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Ionicons name='shield-checkmark-outline' size={22} color={PURPLE} />
+            <Text style={styles.cardTitle}>Privacidad y Uso de Datos</Text>
+          </View>
+
+          <Text style={styles.cardDescription}>
+            Consulta en cualquier momento los términos de privacidad, responsabilidad compartida y cómo puedes eliminar tu cuenta y datos si así lo deseas.
+          </Text>
+
+          <TouchableOpacity
+            style={styles.policyBtn}
+            onPress={() => setMostrarPolitica(true)}
+            activeOpacity={0.8}
+          >
+            <Ionicons name='document-text-outline' size={20} color={PURPLE} />
+            <Text style={styles.policyBtnText}>Ver Política de Privacidad</Text>
+            <Ionicons name='chevron-forward' size={18} color={PURPLE} />
+          </TouchableOpacity>
         </View>
 
         {/* ── contactos y canales de ges── */}
@@ -176,6 +199,11 @@ export default function InformacionScreen({ onNavigate }) {
         </View>
 
       </ScrollView>
+
+      <PoliticaPrivacidadModal
+        visible={mostrarPolitica}
+        onClose={() => setMostrarPolitica(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -338,6 +366,25 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#f0f0f0',
     marginVertical: 6,
+  },
+
+  policyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: LIGHT_PURPLE,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    gap: 8,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: '#e2d3ed',
+  },
+  policyBtnText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '700',
+    color: PURPLE,
   },
 
   //mensaje de cierre
