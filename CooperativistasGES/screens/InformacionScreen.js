@@ -55,7 +55,7 @@ export default function InformacionScreen({ onNavigate }) {
               style={styles.versionIcon}
               resizeMode='contain'
             />
-            <Text style={styles.versionText}>Versión 1.0</Text>
+            <Text style={styles.versionText}>Versión 1.0.1</Text>
           </View>
         </View>
 

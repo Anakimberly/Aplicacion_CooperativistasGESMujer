@@ -163,7 +163,7 @@ export default function PoliticaPrivacidadModal({
           </View>
 
           <Text style={styles.copyrightText}>
-            © Grupo de estudios sobre la mujer “Rosario Castellanos” A.C. (GESMujer) (GESMujer){'\n'}
+            © Grupo de estudios sobre la mujer “Rosario Castellanos” A.C. (GESMujer){'\n'}
             Red de Mujeres Cooperativistas por una Cultura de Paz
           </Text>
 
