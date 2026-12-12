@@ -53,7 +53,7 @@ export default function PoliticaPrivacidadModal({
             Aviso de Privacidad y Responsabilidad de Uso
           </Text>
           <Text style={styles.docSubtitle}>
-            Red de Mujeres Cooperativistas • GESMujer Oaxaca{'\n'}
+            Red de Mujeres Cooperativistas por una cultura de paz • GESMujer Oaxaca{'\n'}
             Última actualización: Diciembre de 2026
           </Text>
 
@@ -61,7 +61,7 @@ export default function PoliticaPrivacidadModal({
 
           <Text style={styles.heading}>1. Alcance y Responsabilidad Compartida</Text>
           <Text style={styles.paragraph}>
-            Esta aplicación es una herramienta comunitaria facilitada con apoyo del Grupo de Educación Popular con Mujeres A.C. (GESMujer) para fortalecer la autonomía económica de la Red de Mujeres Cooperativistas en Oaxaca. El cuidado y buen uso de la información registrada es una responsabilidad compartida: la plataforma resguarda los registros técnicos, mientras que cada usuaria es responsable de los datos que decide ingresar, su veracidad y la seguridad de su propio acceso.
+            Esta aplicación es una herramienta comunitaria facilitada con apoyo del Grupo de estudios sobre la mujer “Rosario Castellanos” A.C. (GESMujer) para fortalecer la autonomía económica de la Red de Mujeres Cooperativistas en Oaxaca. El cuidado y buen uso de la información registrada es una responsabilidad compartida: la plataforma resguarda los registros técnicos, mientras que cada usuaria es responsable de los datos que decide ingresar, su veracidad y la seguridad de su propio acceso.
           </Text>
 
           <Text style={styles.heading}>2. Información que Ingresas de Forma Voluntaria</Text>
@@ -163,7 +163,7 @@ export default function PoliticaPrivacidadModal({
           </View>
 
           <Text style={styles.copyrightText}>
-            © Grupo de Educación Popular con Mujeres A.C. (GESMujer){'\n'}
+            © Grupo de estudios sobre la mujer “Rosario Castellanos” A.C. (GESMujer) (GESMujer){'\n'}
             Red de Mujeres Cooperativistas por una Cultura de Paz
           </Text>
 

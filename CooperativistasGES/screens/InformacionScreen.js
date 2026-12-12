@@ -46,7 +46,7 @@ export default function InformacionScreen({ onNavigate }) {
             style={styles.logoImage}
             resizeMode='contain'
           />
-          <Text style={styles.appTitle}>Aplicación Cooperativistas</Text>
+          <Text style={styles.appTitle}>Aplicación desarrollada para mujeres Cooperativistas</Text>
           <Text style={styles.appSubtitle}>GESMujer Oaxaca</Text>
           {/* apartado de la version */}
           <View style={styles.versionBadge}>
@@ -63,24 +63,15 @@ export default function InformacionScreen({ onNavigate }) {
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Ionicons name='business-outline' size={22} color={PURPLE} />
-            <Text style={styles.cardTitle}>Acerca de GESMujer</Text>
+            <Text style={styles.cardTitle}>Acerca de Red de mujeres cooperativistas   {'\n'}
+              por una cultura de paz</Text>
           </View>
 
           <Text style={styles.cardDescription}>
-            El <Text style={styles.boldText}>Grupo de Educación Popular con Mujeres A.C. (GESMujer)</Text> es una organización pionera
-             en Oaxaca, dedicada desde 1977 a impulsar la equidad de género, la salud, la prevención de la violencia y el 
-             fortalecimiento de la autonomía económica de las mujeres.
+            <Text style={styles.boldText}>La Red de mujeres cooperativistas para una cultura de paz</Text>  es una iniciativa impulsada por el Grupo de Estudios Sobre la Mujer “Rosario Castellanos” A.C. (GESMujer) en Oaxaca. Su propósito es fortalecer la autonomía y la justicia económica de mujeres indígenas y afromexicanas mediante la economía social y solidaria.
           </Text>
 
-          <View style={styles.bulletItem}>
-            <Ionicons name='heart-circle-outline' size={18} color={PURPLE} />
-            <Text style={styles.bulletText}>Fundada en 1977 en Oaxaca, México.</Text>
-          </View>
-
-          <View style={styles.bulletItem}>
-            <Ionicons name='people-outline' size={18} color={PURPLE} />
-            <Text style={styles.bulletText}>Acompañamiento a cooperativas y proyectos productivos.</Text>
-          </View>
+          
         </View>
 
         {/* ── creditos a la desarrolladora ── */}
@@ -162,7 +153,7 @@ export default function InformacionScreen({ onNavigate }) {
             activeOpacity={0.7}
           >
             <Ionicons name='logo-facebook' size={20} color='#1877F2' />
-            <Text style={styles.contactText}>GESMujer Oaxaca</Text>
+            <Text style={styles.contactText}>GESMujer </Text>
             <Ionicons name='open-outline' size={16} color='#888' />
           </TouchableOpacity>
 
